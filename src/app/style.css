@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "PT Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-layout: #f5f5f5;
+  --color-divider: #f0f0f0;
+  --color-control: #d9d9d9;
+  --color-ink: rgba(0, 0, 0, 0.88);
+  --color-secondary: rgba(0, 0, 0, 0.65);
+  --color-primary: #1677ff;
+  --color-link: #0959d9;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-layout font-sans text-sm leading-[22px] text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
