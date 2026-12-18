@@ -1,31 +1,21 @@
+import type { AddBookFormViewModel } from "./use-add-book-form-view-model";
+
 type AddBookFormProps = {
-  title: string;
-  titleError: string;
-  submitError: string;
-  isSubmitting: boolean;
-  canSubmit: boolean;
-  onTitleChange: (title: string) => void;
-  onSubmit: () => void;
+  vm: AddBookFormViewModel;
 };
 
-export function AddBookForm({
-  title,
-  titleError,
-  submitError,
-  isSubmitting,
-  canSubmit,
-  onTitleChange,
-  onSubmit,
-}: AddBookFormProps) {
+export function AddBookForm({ vm }: AddBookFormProps) {
+  const { title, titleError, submitError, isSubmitting } = vm;
+
   return (
     <section className="panel add-book" aria-labelledby="add-book-heading">
       <h2 id="add-book-heading">Новая книга</h2>
       <form
         noValidate
         aria-busy={isSubmitting}
-        onSubmit={event => {
+        onSubmit={(event) => {
           event.preventDefault();
-          onSubmit();
+          vm.submit();
         }}
       >
         <label htmlFor="book-title">Название книги</label>
@@ -37,13 +27,25 @@ export function AddBookForm({
           value={title}
           disabled={isSubmitting}
           aria-invalid={Boolean(titleError)}
-          aria-describedby={titleError ? 'book-title-error' : undefined}
-          onChange={event => onTitleChange(event.target.value)}
+          aria-describedby={titleError ? "book-title-error" : undefined}
+          onChange={(event) => vm.changeTitle(event.target.value)}
         />
-        {titleError && <p className="error" id="book-title-error" role="alert">{titleError}</p>}
-        {submitError && <p className="error" role="alert">{submitError}</p>}
-        <button className="button button--primary" disabled={!canSubmit || isSubmitting}>
-          {isSubmitting ? 'Добавляем…' : submitError ? 'Повторить отправку' : 'Добавить книгу'}
+        {titleError && (
+          <p className="error" id="book-title-error" role="alert">
+            {titleError}
+          </p>
+        )}
+        {submitError && (
+          <p className="error" role="alert">
+            {submitError}
+          </p>
+        )}
+        <button className="button button--primary" disabled={!vm.canSubmit}>
+          {isSubmitting
+            ? "Добавляем…"
+            : submitError
+              ? "Повторить отправку"
+              : "Добавить книгу"}
         </button>
       </form>
     </section>

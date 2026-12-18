@@ -1,27 +1,13 @@
-import type { Book } from './books-api';
-import type { LoadStatus } from './use-library-view-model';
+import type { BookListViewModel } from './use-book-list-view-model';
 
 type BookListProps = {
-  books: Book[];
-  bookCount: number;
-  loadStatus: LoadStatus;
-  query: string;
-  isSearching: boolean;
+  vm: BookListViewModel;
   canRetry: boolean;
-  onQueryChange: (query: string) => void;
-  onRetry: () => void;
 };
 
-export function BookList({
-  books,
-  bookCount,
-  loadStatus,
-  query,
-  isSearching,
-  canRetry,
-  onQueryChange,
-  onRetry,
-}: BookListProps) {
+export function BookList({ vm, canRetry }: BookListProps) {
+  const { books, bookCount, loadStatus, query, isSearching } = vm;
+
   return (
     <section className="panel collection" aria-labelledby="collection-heading">
       <div className="collection__header">
@@ -38,13 +24,13 @@ export function BookList({
         type="search"
         placeholder="Введите название"
         value={query}
-        onChange={event => onQueryChange(event.target.value)}
+        onChange={event => vm.setQuery(event.target.value)}
       />
       {loadStatus === 'loading' && <p className="list-message" role="status">Загружаем книги…</p>}
       {loadStatus === 'error' && (
         <div className="list-error">
           <p className="error" role="alert">Не удалось загрузить список книг.</p>
-          <button type="button" className="button button--secondary" disabled={!canRetry} onClick={onRetry}>
+          <button type="button" className="button button--secondary" disabled={!canRetry} onClick={vm.retryLoad}>
             Повторить загрузку
           </button>
         </div>
