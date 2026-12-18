@@ -36,6 +36,7 @@ export function useBookListViewModel() {
 
   function appendBook(book: Book) {
     setBooks((current) => [...current, book]);
+    setQuery("");
   }
 
   const searchTerm = query.trim().toLocaleLowerCase("ru");
